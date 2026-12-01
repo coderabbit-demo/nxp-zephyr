@@ -2360,11 +2360,10 @@ class SphinxLint(ComplianceTest):
                 disable_checkers = ','.join(self.DISABLE_CHECKERS)
                 enable_checkers = ','.join(self.ENABLE_CHECKERS)
                 subprocess.run(
-                    f"sphinx-lint -d {disable_checkers} -e {enable_checkers} {file}",
+                    ["sphinx-lint", "-d", disable_checkers, "-e", enable_checkers, "--", file],
                     check=True,
                     stdout=subprocess.PIPE,
                     stderr=subprocess.STDOUT,
-                    shell=True,
                     cwd=GIT_TOP,
                 )
 
