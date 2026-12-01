@@ -2005,10 +2005,9 @@ class PyLint(ComplianceTest):
         # List of files added/modified by the commit(s).
         files = get_files(filter="d")
 
-        # Filter out everything but Python files. Keep filenames
-        # relative (to GIT_TOP) to stay farther from any command line
-        # limit.
-        py_files = filter_py(GIT_TOP, files)
+        # Keep paths relative to GIT_TOP to limit command line length.
+        # Prefix them with ./ so Pylint cannot interpret filenames as options.
+        py_files = [f"./{file}" for file in filter_py(GIT_TOP, files)]
         if not py_files:
             return
 
